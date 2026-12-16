@@ -10,23 +10,23 @@ Brazil (UTC-3) · Remote Worldwide & Open to EU Relocation · MSc in AI Engineer
 
 ### What I Build
 
-- **Multi-Tenant SaaS & Security:** Production NestJS / Fastify / Next.js platforms with database-enforced isolation (**PostgreSQL Row-Level Security + schema-per-tenant + `AsyncLocalStorage`**), Redis-backed `httpOnly` sessions, RBAC, and AWS ECS Fargate / RDS / BullMQ delivery.
-- **Real-Time & Distributed Systems:** Custom real-time clients (Ably migration at SuperViz), **Yjs (CRDT)** sync providers, **WebRTC / LiveKit** low-latency media pipelines, and concurrent **Go** WebSocket services with custom binary protocols.
-- **AI & Developer Tooling:** Voice-to-structured-data pipelines (Whisper + LLMs), **Model Context Protocol (MCP)** servers, and automated CI quality gates (`testcontainers-go`, Vitest, Playwright).
+- **Multi-Tenant SaaS & Security:** Production NestJS / Fastify / Next.js platforms and shared BFF templates with database-enforced isolation (**PostgreSQL `ENABLE+FORCE` Row-Level Security + `AsyncLocalStorage` / `RlsPool`** and schema-per-tenant), OAuth 2.1/OIDC + PKCE refresh-token rotation, Redis `httpOnly` sessions, RBAC, HMAC webhook pipelines, and real-PostgreSQL E2E suites.
+- **Real-Time & Concurrent Systems:** Migrated open-source SDK components off Ably to an in-house Socket.IO client (**149 merged PRs** at SuperViz), authored a custom **Yjs (CRDT)** sync provider, benchmarked **LiveKit WebRTC + HL7/TCP** telemedicine pipelines, and built a stateful concurrent **Go** dual-WebSocket binary file-transfer relay.
+- **AI & Production MCP Engineering:** Built a production **OAuth 2.1 + PKCE MCP server/connector** (Tanajuras) alongside Whisper + LLM clinical voice pipelines, YuNet ONNX on-device detection, and MCP developer tooling.
 
 ### Selected Public Work
 
 | Repository | Stack | Highlights |
 | :--- | :--- | :--- |
-| [**SuperViz/sdk**](https://github.com/SuperViz/sdk) | TypeScript · WebRTC · Yjs · Three.js | Core contributor to real-time collaboration SDK: proprietary messaging client migration, Yjs CRDT sync provider, and 3D spatial WebRTC presence. |
-| [**rfems-backend**](https://github.com/Raspincel/rfems-backend) | Go · Chi · WebSockets · PostgreSQL | Concurrent large-file transfer relay using a custom binary protocol, dual WebSocket channels (read/write goroutines), multi-tenant clusters, JWT/signed tickets, and `testcontainers-go`. |
-| [**rfems-frontend**](https://github.com/Raspincel/rfems-frontend) | Go · Wails v2 · React 19 · TypeScript | Cross-platform desktop client bridging event-driven WebSocket telemetry into real-time transfer progress UI with OS keyring auth. |
+| [**SuperViz/superviz**](https://github.com/SuperViz/superviz) *(381★)* | TypeScript · Socket.IO · Yjs · React · Three.js | **149 merged PRs** across SuperViz repos: Ably → in-house real-time client migration, custom Yjs CRDT sync provider + React/CDN packages, and multi-surface collaborative UIs. |
+| [**rfems-backend**](https://github.com/Raspincel/rfems-backend) | Go · Chi · `pgx` · WebSockets · PostgreSQL | Stateful concurrent peer-to-peer file-transfer relay with custom binary protocol, dual WebSocket channels (`sync.RWMutex`), multi-tenant clusters, 3-key JWT/signed tickets, and `testcontainers-go`. |
+| [**rfems-frontend**](https://github.com/Raspincel/rfems-frontend) | Go · Wails v2 · React 19 · TypeScript | Cross-platform desktop client bridging event-driven WebSocket telemetry into real-time transfer progress UI with OS keyring auth (`go-keyring`). |
 
-*(Most recent SaaS & telemedicine engineering work lives in private company repositories.)*
+*(Recent multi-tenant SaaS, healthtech/FHIR, production MCP, and telemedicine engineering work lives in private company repositories.)*
 
 ### Core Stack
 
 - **Languages:** TypeScript, Go, SQL
-- **Backend & Real-Time:** Node.js, NestJS, Fastify, PostgreSQL (RLS), Redis, Prisma, TypeORM, BullMQ, WebRTC, LiveKit, WebSockets, Yjs (CRDT)
-- **Frontend:** Next.js (App Router), React (Server Components), Redux Toolkit, TanStack Query, Zod, Tailwind CSS
-- **Cloud & Testing:** AWS (ECS Fargate, RDS, S3, SES, ALB), Cloudflare R2, Docker, GitHub Actions, Jest, Vitest, Playwright, `testcontainers-go`
+- **Backend & Real-Time:** Node.js, NestJS, Fastify, Chi, PostgreSQL (RLS), Redis / Valkey, Prisma, TypeORM, `pgx`, BullMQ, WebRTC, LiveKit, WebSockets, Yjs (CRDT), OAuth 2.1 / MCP
+- **Frontend:** Next.js (App Router / `iron-session` BFF), React 19, Vite, Redux Toolkit, TanStack Query, Zod, Tailwind CSS v4, Radix UI
+- **Containers, Testing & Cloud Integrations:** Docker, Docker Compose, GitHub Actions, Caddy, AWS SDK (S3, SES), Cloudflare R2, Prometheus, Sentry, Jest, Vitest, Playwright, `testcontainers-go`
